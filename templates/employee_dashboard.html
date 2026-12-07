@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Dashboard - Employee Attendance Management System</title>
+</head>
+<body>
+    <h1>Welcome, {{ employee.name }}</h1>
+    <p>
+        <strong>Employee Code:</strong> {{ employee.emp_code }} |
+        <strong>Department:</strong> {{ employee.department }} |
+        <strong>Today's Date:</strong> {{ today_date }}
+    </p>
+    <hr>
+
+    {% if message %}
+        <p><strong>Notice:</strong> {{ message }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    <h2>Today's Attendance</h2>
+
+    {% if not today_attendance %}
+        <p>Scan the daily QR code displayed by Admin and enter today's verification code to mark your login time.</p>
+        <form method="POST" action="{{ url_for('employee_mark_login') }}">
+            <p>
+                <label for="verification_code">Daily Verification Code:</label><br>
+                <input type="text" id="verification_code" name="verification_code" required>
+            </p>
+            <p>
+                <button type="submit">Verify and Mark Login Time</button>
+            </p>
+        </form>
+    {% elif not today_attendance.logout_time %}
+        <p><strong>Status:</strong> Logged In</p>
+        <p><strong>Login Time:</strong> {{ today_attendance.login_time }}</p>
+        <form method="POST" action="{{ url_for('employee_mark_logout') }}">
+            <p>
+                <button type="submit">Mark Logout Time</button>
+            </p>
+        </form>
+    {% else %}
+        <p><strong>Status:</strong> Attendance Completed for Today</p>
+        <p><strong>Login Time:</strong> {{ today_attendance.login_time }}</p>
+        <p><strong>Logout Time:</strong> {{ today_attendance.logout_time }}</p>
+    {% endif %}
+
+    <hr>
+    <h2>My Attendance History</h2>
+
+    {% if history %}
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history %}
+                <tr>
+                    <td>{{ row.attendance_date }}</td>
+                    <td>{{ row.login_time }}</td>
+                    <td>{{ row.logout_time if row.logout_time else 'Not Logged Out' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No attendance records found yet.</p>
+    {% endif %}
+
+    <hr>
+    <p><a href="{{ url_for('employee_logout') }}">Logout</a></p>
+</body>
+</html>

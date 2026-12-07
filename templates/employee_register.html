@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Registration - Employee Attendance Management System</title>
+</head>
+<body>
+    <h1>Employee Registration</h1>
+    <hr>
+
+    {% if error %}
+        <p><strong>Error:</strong> {{ error }}</p>
+    {% endif %}
+
+    {% if success %}
+        <p><strong>Success:</strong> {{ success }}</p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('employee_register') }}">
+        <p>
+            <label for="emp_code">Employee Code:</label><br>
+            <input type="text" id="emp_code" name="emp_code" placeholder="e.g. EMP003" required>
+        </p>
+        <p>
+            <label for="name">Full Name:</label><br>
+            <input type="text" id="name" name="name" required>
+        </p>
+        <p>
+            <label for="department">Department:</label><br>
+            <input type="text" id="department" name="department" required>
+        </p>
+        <p>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required>
+        </p>
+        <p>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required>
+        </p>
+        <p>
+            <button type="submit">Register</button>
+        </p>
+    </form>
+
+    <hr>
+    <p>
+        Already registered? <a href="{{ url_for('employee_login') }}">Employee Login</a><br>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </p>
+</body>
+</html>

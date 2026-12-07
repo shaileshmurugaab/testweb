@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Attendance Management System</title>
+</head>
+<body>
+    <h1>Employee Attendance Management System</h1>
+    <p>Daily QR Code Verification Attendance Portal</p>
+    <hr>
+
+    <h2>Select Portal</h2>
+    <ul>
+        <li><a href="{{ url_for('admin_login') }}">Admin Login</a></li>
+        <li><a href="{{ url_for('employee_login') }}">Employee Login</a></li>
+        <li><a href="{{ url_for('employee_register') }}">Employee Registration</a></li>
+    </ul>
+</body>
+</html>

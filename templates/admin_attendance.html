@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Attendance Records - Admin</title>
+</head>
+<body>
+    <h1>Employee Attendance Records</h1>
+    <hr>
+
+    <form method="GET" action="{{ url_for('admin_attendance') }}">
+        <label for="date">Filter by Date:</label>
+        <input type="date" id="date" name="date" value="{{ filter_date }}">
+        <button type="submit">Filter</button>
+        <a href="{{ url_for('admin_attendance') }}">Show All</a>
+    </form>
+
+    <br>
+
+    {% if records %}
+        <table border="1" cellpadding="6" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Record ID</th>
+                    <th>Employee Code</th>
+                    <th>Employee Name</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.emp_code }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.department }}</td>
+                    <td>{{ record.attendance_date }}</td>
+                    <td>{{ record.login_time }}</td>
+                    <td>{{ record.logout_time if record.logout_time else 'Not Logged Out' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No attendance records found.</p>
+    {% endif %}
+
+    <hr>
+    <p>
+        <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a> |
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </p>
+</body>
+</html>
